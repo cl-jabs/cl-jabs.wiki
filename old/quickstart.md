@@ -1,11 +1,39 @@
 # Quickstart
 
+## Installing
+1. Fetch from repo:
 ```bash
-$ mkdir my-project
-$ cd my-project
-$ jab --generate-build-jab
-$ emacs build.jab ## (make your changes, if it needed)
-$ jab --generate-skelethon
-## load your files to project in source directory
-$ jab ## build project
+git clone https://cosmonaut@bitbucket.org/cosmonauts_default_team/cl-jabs.git
+```
+
+2. Bootstrap:
+ ```bash
+ cd cl-jabs && ./bootstrap.sh
+ ```
+
+3. Install to system (optionally):
+```bash
+./jab --self-install [--prefix=/usr]
+```
+    NOTE: `jab` util is your friend
+
+## Generating and preparing project
+
+So, We are ready to go
+
+1. Create project
+```bash
+cd /path/to/your/source/code/project_name
+```
+
+2. Create project template
+```bash
+jn.sh -Dbouts=tmpl-mkproject -Dplugins=tmpl@generic -Dtmpl-skelethon=flat
+```
+
+3. Open generated `build.jab` file and edit it at your own customs (fill free to use asdf:defsystem syntax)
+
+4. Run project
+```bash
+jn.sh -Dprojects=project_name
 ```
