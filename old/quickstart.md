@@ -1,6 +1,6 @@
 # Quickstart
 
-## Installing
+## Install
 1. Fetch from repo:
  ```bash
  git clone https://cosmonaut@bitbucket.org/cosmonauts_default_team/cl-jabs.git
@@ -17,7 +17,7 @@
  ```
     NOTE: `jab` util is your friend (not yet. Use jn.sh still)
 
-## Generating and preparing project
+## Generate and prepare project
 
 So, We are ready to go
 
@@ -30,15 +30,15 @@ So, We are ready to go
  cd /path/to/your/source/code/project_name
  ```
 
-2. Create project template
+2. Create project buildfile template
  ```bash
  jn.sh -Dbouts=tmpl-mkproject -Dplugins=tmpl@generic -Dtmpl-skelethon=flat
  ```
 
 3. Open generated `build.jab` file and edit it at your own customs (fill free to use asdf:defsystem syntax)
 
-## Running project
-1. Run project:
+## Runn project
+1. Go go go!
  ```bash
  jn.sh -Dprojects=project_name
  ```
