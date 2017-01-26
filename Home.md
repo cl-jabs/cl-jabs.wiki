@@ -5,7 +5,7 @@
 ---
 
 * [What is JABS](About)
-* [Reasons, Motivation and Terms](reasons_motivation_and_naming)
+* [Reasons, Motivation and Terms](reasons-and-motivation)
 * [CLI Usage](cli)
 * [Wrappers](wrappers)
   * [jn.sh](wrappers/jn.sh)
