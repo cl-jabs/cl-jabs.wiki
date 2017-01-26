@@ -6,14 +6,15 @@
 git clone https://cosmonaut@bitbucket.org/cosmonauts_default_team/cl-jabs.git
 ```
 
-2. Bootstrap:
+1. Bootstrap:
  ```bash
  cd cl-jabs && ./bootstrap.sh
  ```
 
-3. Install to system (optionally):
+1. 
+1. Install system wild (optionally):
 ```bash
-./jab --self-install [--prefix=/usr]
+sudo ln -s $PWD/src/wrappers/jn/jn.sh /usr/local/bin/
 ```
     NOTE: `jab` util is your friend
 
