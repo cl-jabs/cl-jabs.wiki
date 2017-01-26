@@ -21,8 +21,12 @@
 
 So, We are ready to go
 
-1. Create project
+1. Create your project and cd there:
  ```bash
+ mkdir /path/to/your/source/code/project_name
+ # ...
+ # use create files, develop a code, use git, do something, like you're developer
+ # ...
  cd /path/to/your/source/code/project_name
  ```
 
@@ -33,7 +37,8 @@ So, We are ready to go
 
 3. Open generated `build.jab` file and edit it at your own customs (fill free to use asdf:defsystem syntax)
 
-4. Run project
+## Running project
+1. Run project:
  ```bash
  jn.sh -Dprojects=project_name
  ```
