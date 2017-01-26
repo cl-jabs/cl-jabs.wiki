@@ -36,7 +36,7 @@ So, We are ready to go
 
 3. Open generated `build.jab` file and edit it at your own customs (fill free to use asdf:defsystem syntax)
 
-## Runn project
+## Run project
 1. Go go go!
  ```bash
  jn.sh -Dprojects=my_project_name
