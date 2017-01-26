@@ -1,5 +1,3 @@
-# Quickstart
-
 ## Install
 1. Fetch from repo:
  ```bash
