@@ -4,23 +4,23 @@
 
 ---
 
-* [What is JABS](about.md)
-* [Reasons, Motivation and Terms](reasons_motivation_and_naming.md)
-* [CLI Usage](cli.md)
-* [Wrappers](wrappers.md)
-  * [jn.sh](wrappers/jn.sh.md)
-  * [jab](wrappers/jab.md)
-  * [jabslime](wrappers/jabslime.md)
-* [Projets](projects.md)
-* [Plugins](plugins.md)
+* [What is JABS](About)
+* [Reasons, Motivation and Terms](reasons_motivation_and_naming)
+* [CLI Usage](cli)
+* [Wrappers](wrappers)
+  * [jn.sh](wrappers/jn.sh)
+  * [jab](wrappers/jab)
+  * [jabslime](wrappers/jabslime)
+* [Projets](projects)
+* [Plugins](plugins)
   * Generic
-    * [tmpl](plugins/generic/tmpl.md)
+    * [tmpl](plugins/generic/tmpl)
   * Repository
-    * [Quicklisp](plugins/repository/quicklisp.md)
+    * [Quicklisp](plugins/repository/quicklisp)
   * Test
-    * [FiveAM](plugins/test/fiveam.md)
+    * [FiveAM](plugins/test/fiveam)
   * Test Report
     * ???
-* [Common Functions](common_functions.md)
-* [Standard Tools](tools.md)
-* [Logging](logging.md)
+* [Common Functions](common_functions)
+* [Standard Tools](tools)
+* [Logging](logging)
