@@ -1,4 +1,4 @@
-There is ``at`` notation in JABS. Ex.: quicklisp@repository@plugin@jabs
+There is ``at`` notation in JABS. Ex.: `quicklisp@repository@plugin@jabs`
 
 root namespace: jabs
 tools:   tools@jabs
