@@ -1,6 +1,4 @@
-# Reasons and motivation
-
-## Questions
+# Questions
 
 Q: Why not ASDF?
 A: ASDF is a tool, which have restricted possibilities to perform phases or modern software lifecycle. It can't be simply extended and integrated with external tools. There is no builtin defsystem mechanism to execute tests (you must create another system). There is no mechanism to execute just selected tests. There is no simple mechanism to recompose your build flow or create custom and so on and so on. So, JABS designing and developing to solve most of asdf problems.
@@ -28,4 +26,4 @@ A: Yes. JABS is integrated with ASDF, so you `defsystem` in JABS is just a macro
 Q: Can I still run my tests, defined for ASDF as part as new flow?
 A: Yes, but you should define `asdf@test` in your `plugins` section of your project
 
-## Conventions
+# Conventions
