@@ -23,7 +23,8 @@ So, We are ready to go
  ```bash
  mkdir /path/to/your/source/code/my_project_name
  # ...
- # use create files, develop a code, use git, do something, like you're developer
+ # use create files, develop a code, use git, 
+ # do something, like you're developer
  # ...
  cd /path/to/your/source/code/my_project_name
  ```
