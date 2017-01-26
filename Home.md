@@ -1,6 +1,6 @@
 # Index
 
-* [QUICKSTART](quickstart.md)
+* [QUICKSTART](https://github.com/cl-jabs/cl-jabs/wiki/quickstart.md)
 
 ---
 
