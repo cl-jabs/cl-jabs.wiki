@@ -1,4 +1,5 @@
-# Index
+# Home
+![](https://github.com/cl-jabs/cl-jabs/blob/master/share/images/JABS_128x128.png)
 
 * [QUICKSTART](quickstart)
 
