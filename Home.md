@@ -1,7 +1,7 @@
 # Index
 
 * [QUICKSTART](quickstart.md)
-* [quickstart.md](quickstart.md)
+
 ---
 
 * [What is JABS](about.md)
