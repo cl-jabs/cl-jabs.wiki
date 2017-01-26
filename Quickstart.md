@@ -1,4 +1,4 @@
-## Install
+# Install
 1. Fetch from repo:
  ```bash
  git clone https://cosmonaut@bitbucket.org/cosmonauts_default_team/cl-jabs.git
@@ -15,7 +15,7 @@
  ```
     NOTE: `jab` util is your friend (not yet. Use jn.sh still)
 
-## Generate and prepare project
+# Generate and prepare project
 
 So, We are ready to go
 
@@ -36,7 +36,7 @@ So, We are ready to go
 
 3. Open generated `build.jab` file and edit it at your own customs (fill free to use asdf:defsystem syntax)
 
-## Run project
+# Run project
 1. Go go go!
  ```bash
  jn.sh -Dprojects=my_project_name
