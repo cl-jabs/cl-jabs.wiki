@@ -21,6 +21,6 @@
     * [FiveAM](plugins/test/fiveam)
   * Test Report
     * ???
-* [Common Functions](common_functions)
+* [Common Functions](common-functions)
 * [Standard Tools](tools)
 * [Logging](logging)
