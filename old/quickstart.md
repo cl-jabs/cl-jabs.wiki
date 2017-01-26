@@ -23,11 +23,11 @@ So, We are ready to go
 
 1. Create your project and cd there:
  ```bash
- mkdir /path/to/your/source/code/project_name
+ mkdir /path/to/your/source/code/my_project_name
  # ...
  # use create files, develop a code, use git, do something, like you're developer
  # ...
- cd /path/to/your/source/code/project_name
+ cd /path/to/your/source/code/my_project_name
  ```
 
 2. Create project buildfile template
@@ -40,5 +40,5 @@ So, We are ready to go
 ## Runn project
 1. Go go go!
  ```bash
- jn.sh -Dprojects=project_name
+ jn.sh -Dprojects=my_project_name
  ```
