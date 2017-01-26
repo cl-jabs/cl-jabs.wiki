@@ -1,6 +1,4 @@
-# Skelethons
-
-## Definition
+# Definition
 
 You can define skelethons in 4 places:
 * directly in `defproject` project definition in buildfile (`build.jab` by default.) [see the project documentation](doc/projects.md)
@@ -8,7 +6,7 @@ You can define skelethons in 4 places:
 * in local skelethons direcotory: `<project_path>/.jabs/share/skelethons/<hit_name>.hit`
 * in system skelethons directory: `<jabs_share_dir>/skelethons/<hit_name>.hit`
 
-## Syntax
+# Syntax
 
 Skelethons has 2 types of directories and files: required and optional. So, if you initializing skelethon, you can initialize just only required direcotories or initialize all directories forced
 
