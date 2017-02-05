@@ -6,7 +6,7 @@ Project can be launched (validating, solving and loading dependencies, compilati
 
 # Definition
 
-Project can be defined with `defproject` macro. It has no completed syntax, because it could be extended with external plugins, or, also, directly in buildfile by user. Basically defined only three symbols in `defproject`: `name`, `description` and `pathname`. Other symbols defined in core or other plugins (see [jabs-asdf](plugins/jabs-asdf), [jabs-bout](plugins/jabs-bout), [jabs-depmanager](plugins/jabs-depmanager), [jabs-doc](plugins/jabs-doc), [jabs-hit](plugins/jabs-hit), [jabs-operations](plugins/jabs-operations), [jabs-round](plugins/jabs-round), [jabs-skeleton](plugins/jabs-skeleton) and [jabs-test](plugins/jabs-test) core plugins for additional information)
+Project can be defined with `defproject` macro. It has no completed syntax, because syntax could be extended with external plugins, or, also, directly in buildfile by user. Basically defined only three symbols in `defproject`: `name`, `description`, `pathname` and `plugins`. Other symbols defined in core or other plugins (see [jabs-asdf](plugins/jabs-asdf), [jabs-bout](plugins/jabs-bout), [jabs-depmanager](plugins/jabs-depmanager), [jabs-doc](plugins/jabs-doc), [jabs-hit](plugins/jabs-hit), [jabs-operations](plugins/jabs-operations), [jabs-round](plugins/jabs-round), [jabs-skeleton](plugins/jabs-skeleton) and [jabs-test](plugins/jabs-test) core plugins for additional information)
 
 ## Example
 ```
