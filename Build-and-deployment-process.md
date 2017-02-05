@@ -23,7 +23,8 @@ will work. Initially `quicklisp@repository` adds it's features to repositories a
 ### Launching Bout
 
 _Bout_ consists of [rounds](Round), launched one-by-one. Every _round_ consists of [hits](Hit), which are very basic logical blocks, that implements imperative validate, verify, build, deployment or other logic directly as piece of common lisp code. 
-**HIT EXAMPLE**
+
+**HIT EXAMPLE** (from hit file)
 ```lisp
 ;; -*- mode: lisp -*-
 (clean :depends-on ()
