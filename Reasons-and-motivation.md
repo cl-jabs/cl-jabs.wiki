@@ -21,7 +21,7 @@ Q: Why `project`, but not traditional `system`?
 A: Because `project` is not a `system` ;) Project is back compatible with asdf system, but it's quite different things. Ex. project has no stable grammar. It could be extended at your wish. In project you can describe, how to run it etc.
 
 Q: Can I still use my ASDF systems wich JABS?
-A: Yes. JABS is integrated with ASDF, so you `defsystem` in JABS is just a macro, which creates JABS project and ASDF system. So, ASDF `defsystem` becomes a `defproject` with `flat` skelethon (for back compatability). And, yes, you can load `*.asd` files with JABS as you did it with ASDF before.
+A: Yes. JABS is integrated with ASDF, so you `defsystem` in JABS is just a macro, which creates JABS project and ASDF system. So, ASDF `defsystem` becomes a `defproject` with `flat` skeleton (for back compatability). And, yes, you can load `*.asd` files with JABS as you did it with ASDF before.
 
 Q: Can I still run my tests, defined for ASDF as part as new flow?
 A: Yes, but you should define `asdf@test` in your `plugins` section of your project

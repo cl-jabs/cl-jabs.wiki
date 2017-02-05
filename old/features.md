@@ -1,6 +1,6 @@
 # Features
 
-* **Directories skelethon**. There is no need to do something to mark some direcotiries as document dir, source dir etc. Use skelethon for it
+* **Directories skeleton**. There is no need to do something to mark some direcotiries as document dir, source dir etc. Use skeleton for it
 * **Preprocessing**. Generating files from templates <file.ext>.input, using variables a la autotools
 * **Matches**. You can use bout or hit dependencies strategy for building your project
 * **<s>Plugin interface</s>** (v.0.2+)

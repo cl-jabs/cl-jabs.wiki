@@ -72,7 +72,7 @@ You must input three required arguments after `defplugin` calling: 1st - name, 2
   :license "Public Domain"
   :description "Here is my project"
   ;; :serial t
-  :skelethon (:flat)
+  :skeleton (:flat)
 ;;; Dependencies
   :depends-on (:alexandria :cl-ppcre)
   :pathname "the/relative/path/name/to/your/project/root/directory"
@@ -84,7 +84,7 @@ Fill free to use JABS project syntax (except bouts - it's not working for plugin
 
 ## Files and directories
 
-Plugin organized, like any other JABS [project](project.md) and defines in `build.jab` file, as any other JABS project. Also, you can use [skelethons](plugins/core/jabs-skelethon.md), `dependencies`, `components` etc.
+Plugin organized, like any other JABS [project](project.md) and defines in `build.jab` file, as any other JABS project. Also, you can use [skeletons](plugins/core/jabs-skeleton.md), `dependencies`, `components` etc.
 
 # Generate plugins automatically
 
@@ -92,7 +92,7 @@ JABS has builtin plugin to generate projects and plugins from pre-defined templa
 
 ```bash
 cd to/your/plugin/directory
-jab tmpl-mkplugin -Dplugins=tmpl@generic -Dtmpl-skelethon=default
+jab tmpl-mkplugin -Dplugins=tmpl@generic -Dtmpl-skeleton=default
 ```
 
 # Also

@@ -19,7 +19,7 @@
   :license "GNU General Public License version 3"
   :description "some"
   :serial t
-  :skelethon (:default :force)
+  :skeleton (:default :force)
   :bout :default
   ;; :sources ((make-pathname :directory '(:relative "lib"))
   ;;           (make-pathname :directory '(:relative "src")))
@@ -39,7 +39,7 @@
   :license "GNU General Public License version 3"
   :description "some"
   :serial t
-  :skelethon (:default :force)
+  :skeleton (:default :force)
   :bout :default
   ;; :sources ((make-pathname :directory '(:relative "lib"))
   ;;           (make-pathname :directory '(:relative "src")))

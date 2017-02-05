@@ -12,7 +12,7 @@ What IS JABS?
 - JABS is an abbreviation for for Just Another Build System
 
 - JABS uses MAVEN-like terms and definitions: it has ``hits`` (maven goals), ``projects`` (maven project), ``bouts`` (maven
-  bout), ``skelethons`` (like maven directory layer, but more flexable).
+  bout), ``skeletons`` (like maven directory layer, but more flexable).
 
 
 

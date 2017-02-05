@@ -4,7 +4,7 @@
 
 ## Package: jabs-core
 
-* `*jabs-default-skelethon*` - set default skelethon, which used
+* `*jabs-default-skeleton*` - set default skeleton, which used
 * `+jabs-version+` - show JABS version
 * `*jabs-output-log*` - output logfile (string or pathname)
 * `*jabs-error-log*` - error logfile (string or pathname)
@@ -13,11 +13,11 @@
 
 You can use this variables, when you write your own hits. They will be set by JABS separately for each project
 * `*jabs-current-project*` - service variable. Can be used in hit definitions to use as current project instance
-* `*jabs-current-skelethon*` - service variable. Can be used in hit definitions to use as current skelethon instance
+* `*jabs-current-skeleton*` - service variable. Can be used in hit definitions to use as current skeleton instance
 * `*jabs-current-pathname*` - service variable. Can be used in hit definitions to use as current project path
 * `*jabs-current-bout*` - service variable. Can be used in hit definitions to use as current bout instance
 * `*current-project*` - service variable. Can be used in hit definitions to use as current project instance
-* `*current-skelethon*` - service variable. Can be used in hit definitions to use as current skelethon instance
+* `*current-skeleton*` - service variable. Can be used in hit definitions to use as current skeleton instance
 * `*current-bout*` - service variable. Can be used in hit definitions to use as current bout instance
 * `*current-sources*` - service variable. Can be used in hit definitions to use as current source pathnames list
 * `*current-repositories*`  - service variable. Can be used in hit definitions to use as current project repositories list (v.0.2+) 
@@ -63,7 +63,7 @@ You can use this variables, when you write your own hits. They will be set by JA
 * `*jabs-hit-registry*`
 * `*jabs-hits-directory*`
 * `*jabs-hit-template-type*`
-* `*jabs-skelethon-subdir*`
+* `*jabs-skeleton-subdir*`
 * `*fail-on-error*` - Drop to debug loop, when error messaged (see `msg`)
 
 ## Package: jabs
@@ -82,7 +82,7 @@ You can use this variables, when you write your own hits. They will be set by JA
 * `repository` - v.0.2+
 * `defrepo` - v.0.2+
 
-* `defskelethon` - define skelethon
+* `defskeleton` - define skeleton
 * `defhit` - define hit
 * `defproject` - define project
 * `defbout` - define bout

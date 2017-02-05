@@ -2,19 +2,19 @@ _Skelethon_ - files and directories placement template, which used during build 
 
 # Definition
 
-You can define skelethons in 4 ways places:
-* directly in buildfile, using `defskelethon` macro
-* in local skelethons direcotory: `<project_path>/.jabs/share/skelethons/<skeleton_name>.skl`
-* in user home directory: `<USER_HOME>/.jabs/skelethons/<skeleton_name>.skl`
-* in system skelethons directory: `<jabs_share_dir>/skelethons/<skeleton_name>.skl`
+You can define skeletons in 4 ways places:
+* directly in buildfile, using `defskeleton` macro
+* in local skeletons direcotory: `<project_path>/.jabs/share/skeletons/<skeleton_name>.skl`
+* in user home directory: `<USER_HOME>/.jabs/skeletons/<skeleton_name>.skl`
+* in system skeletons directory: `<jabs_share_dir>/skeletons/<skeleton_name>.skl`
 
 # Syntax
 
-Skelethons has 2 types of directories and files: required and optional. So, if you initializing skelethon, you can initialize just only required direcotories or initialize all directories forced
+Skelethons has 2 types of directories and files: required and optional. So, if you initializing skeleton, you can initialize just only required direcotories or initialize all directories forced
 
-* as `defskelethon`
+* as `defskeleton`
 ```
-(defskelethon :baz-skelethon
+(defskeleton :baz-skeleton
   :src ("src" :required) ;; TODO: add working mode definition
   :lib "lib"
   :doc ("doc" :required)
@@ -29,10 +29,10 @@ Skelethons has 2 types of directories and files: required and optional. So, if y
   :install-file "INSTALL")
 ```
 
-* in separate file (in local, user's home or system skelethons directory)
+* in separate file (in local, user's home or system skeletons directory)
 
 ```
-(qux-skelethon
+(qux-skeleton
   :src ("src" :required) ;; TODO: add working mode definition
   :lib "lib"
   :doc ("doc" :required)
@@ -52,7 +52,7 @@ Skelethons has 2 types of directories and files: required and optional. So, if y
 
 # Hacking
 
-* Getting some skeleton directory: `(get-skelethon-<directory> <skelethon_object>)`
-* Getting project skelethon: `(get-project-skeleton <project_object>)`
+* Getting some skeleton directory: `(get-skeleton-<directory> <skeleton_object>)`
+* Getting project skeleton: `(get-project-skeleton <project_object>)`
 * Find skeleton: `(find-skeleton <name>)`
 * Initialize skeleton: `(initialize-skeleton <skeleton_object> &key prefix force)

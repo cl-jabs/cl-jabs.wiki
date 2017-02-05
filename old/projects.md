@@ -7,7 +7,7 @@
 ### author
 ### maintainer
 ### license
-### skelethon
+### skeleton
 ### bout
 ### hits
 ### pathname
@@ -23,7 +23,7 @@
   :license "GNU General Public License version 3"
   :description "This is just sample project"
   :serial t
-  :skelethon (:default :force)
+  :skeleton (:default :force)
   :bout :default
   :depends-on (:cl-actors)
   :pathname "the/pathname"

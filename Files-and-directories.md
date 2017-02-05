@@ -29,13 +29,13 @@ Located at the same directory with `build.jab` file
      share/
            licenses (v.0.2+, optional)
            bouts (optional)
-           skelethons (optional)
+           skeletons (optional)
            hits (optional)
 ```
 
 * `licenses` - 
 * `bouts` - 
-* `skelethons` - 
+* `skeletons` - 
 * `hits` - 
 
 ## Configfiles

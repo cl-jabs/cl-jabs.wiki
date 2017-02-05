@@ -31,7 +31,7 @@ So, We are ready to go
 
 2. Create project buildfile template
  ```bash
- jn.sh -Dbouts=tmpl-mkproject -Dplugins=tmpl@generic -Dtmpl-skelethon=flat
+ jn.sh -Dbouts=tmpl-mkproject -Dplugins=tmpl@generic -Dtmpl-skeleton=flat
  ```
 
 3. Open generated `build.jab` file and edit it at your own customs (fill free to use asdf:defsystem syntax)
