@@ -55,4 +55,4 @@ Skelethons has 2 types of directories and files: required and optional. So, if y
 * Getting some skeleton directory: `(get-skeleton-<directory> <skeleton_object>)`
 * Getting project skeleton: `(get-project-skeleton <project_object>)`
 * Find skeleton: `(find-skeleton <name>)`
-* Initialize skeleton: `(initialize-skeleton <skeleton_object> &key prefix force)
+* Initialize skeleton: `(initialize-skeleton <skeleton_object> &key prefix force)`
