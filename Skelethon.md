@@ -1,6 +1,4 @@
-**Skeleton is a core plugin**
-
-_Skelethon_ - files and directories placement template, which used during build and deployment process by JABS. As usual it contains source, test, binary, library, cache etc paths.
+_Skelethon_ - files and directories placement template, which used during build and deployment process by JABS. As usual it contains source, test, binary, library, cache etc paths. Skeleton feature implemented as core plugin
 
 # Definition
 
