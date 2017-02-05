@@ -38,7 +38,7 @@ _Bout_ consists of [rounds](Round), launched one-by-one. Every _round_ consists 
 
 Rounds implements build step logic and consists of hits, launched one-by-one in round. For example, round `validate` contains hits `validate-dependencies` and `validate-project`. So, every hit in round does his own job, but round implements more abstract logic (completely project validation in this case). Also, this round can be extended with some other pre-build validation hits if it does not break main round idea: to verify project before build it.
 
-**ROUND EXAMPLE** (from file validate.rd)
+**ROUND EXAMPLE** (from file `validate.rd`)
 ```lisp
 ;; -*- mode: lisp -*-
 (:validate
