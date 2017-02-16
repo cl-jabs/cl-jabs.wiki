@@ -27,9 +27,10 @@ A: ASDF is a tool, which have restricted possibilities to perform phases or mode
 Q: Why not quicklisp?
 A: It's very special tool, which can just get and load packages. It's very good idea to integrate it to build system. So, you should define smth. like
 ```lisp
-(defsystem
+(defproject
   ...
-  (depends-on :alexandria)
+  :depends-on (:alexandria)
+  :plugins (:quicklisp@repository)
   ...
   )
 ```
