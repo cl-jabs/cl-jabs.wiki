@@ -6,22 +6,23 @@
 ---
 
 * [What is JABS](About)
-* [Reasons, Motivation and Terms](reasons-and-motivation)
+* [Reasons and Motivation](./About#reasons-and-motivation)
 * [CLI Usage](cli)
 * [Wrappers](wrappers)
   * [jn.sh](wrappers/jn.sh)
   * [jab](wrappers/jab)
-  * [jabslime](wrappers/jabslime)
-* [Projets](projects)
-* [Plugins](plugins)
+  * jabslime
+* [Build/Deployment Process](./Build-and-deployment-process)
+* [Projets](Projects)
+* [Plugins](Plugins)
   * Generic
-    * [tmpl](plugins/generic/tmpl)
+    * [tmpl](Plugins/generic/tmpl)
   * Repository
-    * [Quicklisp](plugins/repository/quicklisp)
+    * [Quicklisp](Plugins/repository/quicklisp)
   * Test
-    * [FiveAM](plugins/test/fiveam)
+    * [FiveAM](Plugins/test/fiveam)
   * Test Report
     * ???
-* [Common Functions](common-functions)
-* [Standard Tools](tools)
-* [Logging](logging)
+* [Common Functions](Common-Functions)
+* [Standard Tools](Tools)
+* [Logging](Logging)
