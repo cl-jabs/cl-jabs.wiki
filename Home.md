@@ -15,6 +15,16 @@
 * [Build/Deployment Process](./Build-and-deployment-process)
 * [Projets](Projects)
 * [Plugins](Plugins)
+  * Core
+    * [jabs-asdf](Plugins/Core/jabs-asdf)
+    * [jabs-bout](Plugins/Core/jabs-bout)
+    * [jabs-depmanager](Plugins/Core/jabs-depmanager)
+    * [jabs-doc](Plugins/Core/jabs-doc)
+    * [jabs-hit](Plugins/Core/jabs-hit)
+    * [jabs-operations](Plugins/Core/jabs-operations)
+    * [jabs-round](Plugins/Core/jabs-round)
+    * [jabs-skeleton](Plugins/Core/jabs-skeleton)
+    * [jabs-test](Plugins/Core/jabs-test)
   * Generic
     * [tmpl](Plugins/generic/tmpl)
   * Repository
