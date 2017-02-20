@@ -13,7 +13,7 @@
   * [jab](wrappers/jab)
   * jabslime
 * [Build/Deployment Process](./Build-and-deployment-process)
-* [Projets](Projects)
+* [Project](Project)
 * [Plugins](Plugins)
   * Core
     * [jabs-asdf](Plugins/Core/jabs-asdf)
