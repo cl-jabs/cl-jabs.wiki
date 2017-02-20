@@ -1,6 +1,8 @@
 # What is JABS
 
-JABS is maven-like extensible build tool for common lisp ecosystem. Initially JABS project definition looks, like asdf system and `defproject`'s grammar is similar to `asdf:defsystem` with some extensions and back compatible with it. But, project's definition can be simply extended with plugins to perform such operations, like transparent load dependencies from _local path_ or _quicklisp_, or other repository, if you have a plugin (JABS projects are backward compatible with ASDF systems, so it's not a problem to set/load ASDF systems as project's dependencies), start swank server after project loaded, make binary from your source with one command etc. Every plugin can add additional options and/or additional terms to your `defproject` definition in `build.jab` file.
+JABS is project of modern extensible build tool for common lisp ecosystem, inspired by apache maven, ASDF and autotools/make build tools. It extends features of de-facto CL build system ASDF with many things, like build project skeleton, automatic dependencies loading getting and loading (from remote sources also), additional plugins etc. Also, JABS has handy CLI with the `jab` wraper. JABS is back compatible with asdfsdefsystem`, but, of course, it will process classical system without most of new features
+
+Initially JABS project definition looks, like asdf system and `defproject`'s grammar is similar to `asdf:defsystem` with some extensions and back compatible with it. But, project's definition can be simply extended with plugins to perform such operations, like transparent load dependencies from _local path_ or _quicklisp_, or other repository, if you have a plugin (JABS projects are backward compatible with ASDF systems, so it's not a problem to set/load ASDF systems as project's dependencies), start swank server after project loaded, make binary from your source with one command etc. Every plugin can add additional options and/or additional terms to your `defproject` definition in `build.jab` file.
 
 # Reasons and motivation
 
@@ -12,3 +14,4 @@ JABS designed to run in different modes: interactive, non-interactive, quiet, ve
 
 # See also
 * [Naming and Convensions](./Naming-And-Convensions)
+***
