@@ -1,4 +1,4 @@
-Build/deployment process implemented with core plugins and consists of steps: 
+Build/deployment process implemented with core plugins and consists of steps. Here described basic flow without any additional plugins (except core plugins). It can be simply extended with plugins by adding actions to [hooks](./Hooks)
 
 1. Loading JABS core and components
 2. Loading core plugins
