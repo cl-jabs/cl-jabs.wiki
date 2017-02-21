@@ -2,6 +2,6 @@ Command line interactions implemented with two wrappers: [jn.sh](./wrappers/jn.s
 
 ## -D notation
 
-All jabs CLI params sets with -D (like ''direct'') option without space. Each parameter can accepts value(s) in format ``parameter=value`` or, if it is set of values, ``parameter=value1,value2,...,valueN``. Example:
+All jabs CLI params sets with -D (like ''direct'') option without space. Each parameter can accept value(s) in format ``parameter=value`` or, if it is set of values, ``parameter=value1,value2,...,valueN``. Example:
 
 ``jn.sh -Dquiet=nil``
