@@ -12,5 +12,6 @@
 
 # Add Hook
 
-* macro `add-hook` hook symbol
+_macro_ `add-hook` hook symbol.
+
 Symbol must be function symbol or lambda
