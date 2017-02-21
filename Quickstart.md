@@ -37,7 +37,9 @@ So, We are ready to go
 3. Open generated `build.jab` file and edit it at your own customs (fill free to use asdf:defsystem syntax)
 
 # Run project
+
 1. Go go go!
+
  ```bash
  jab
  ```
