@@ -13,5 +13,5 @@ Once, I started to develop one science project. It's very dynamic project with a
 JABS designed to run in different modes: interactive, non-interactive, quiet, verbose, with many controls or simple commands. So, it's bad idea to run it just as lisp script. Much better to use wrappers
 
 ## See also
-* [Naming and Convensions](./Naming-And-Convensions)
-* [Build/Deploy Process](./Build-and-deployment-process)
+* [Naming and Convensions](Naming-And-Convensions)
+* [Build/Deploy Process](Build-and-deployment-process)

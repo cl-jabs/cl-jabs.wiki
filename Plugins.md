@@ -97,4 +97,4 @@ jab tmpl-mkplugin -Dplugins=tmpl@generic -Dtmpl-skeleton=default
 
 # Also
 
-You can find working plugin example [here](examples/plugin/)
+You can find working plugin example [here](examples:plugin)
