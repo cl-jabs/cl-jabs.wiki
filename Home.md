@@ -9,14 +9,14 @@
 * [Reasons and Motivation](./About#reasons-and-motivation)
 * [CLI Usage](cli)
 * [Wrappers](wrappers)
-  * [jn.sh](wrappers/jn.sh)
-  * [jab](wrappers/jab)
+  * [jn.sh](wrappers:jn.sh)
+  * [jab](wrappers:jab)
   * jabslime
 * [Build/Deployment Process](./Build-and-deployment-process)
 * [Project](Project)
 * [Plugins](Plugins)
   * Core
-    * [jabs-asdf](Plugins/Core/jabs-asdf)
+    * [jabs-asdf](Plugins:Core/jabs-asdf)
     * [jabs-bout](Plugins/Core/jabs-bout)
     * [jabs-depmanager](Plugins/Core/jabs-depmanager)
     * [jabs-doc](Plugins/Core/jabs-doc)

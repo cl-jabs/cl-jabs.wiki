@@ -1,19 +1,19 @@
 # Install
 1. Fetch from repo:
  ```bash
- git clone https://cosmonaut@bitbucket.org/cosmonauts_default_team/cl-jabs.git
+ git clone https://github.com/cl-jabs/cl-jabs.git
  ```
 
 2. Bootstrap:
  ```bash
- cd cl-jabs && ./bootstrap.sh
- ```
+ cd cl-jabs && ./promoter build
+```
 
 3. Install system wild (optionally):
  ```bash
- sudo ln -s $PWD/src/wrappers/jn/jn.sh /usr/local/bin/
+ sudo ln -s $PWD/src/wrappers/jn/jab /usr/local/bin/
  ```
-    NOTE: `jab` util is your friend (not yet. Use jn.sh still)
+    NOTE: `jab` util is your friend
 
 # Generate and prepare project
 
@@ -31,13 +31,19 @@ So, We are ready to go
 
 2. Create project buildfile template
  ```bash
- jn.sh -Dbouts=tmpl-mkproject -Dplugins=tmpl@generic -Dtmpl-skeleton=flat
+ jab --autogen-project
  ```
 
 3. Open generated `build.jab` file and edit it at your own customs (fill free to use asdf:defsystem syntax)
 
 # Run project
+
 1. Go go go!
+
  ```bash
- jn.sh -Dprojects=my_project_name
+ jab
  ```
+
+# See Also
+
+[Build and deployment process](Build-and-deployment-process)
