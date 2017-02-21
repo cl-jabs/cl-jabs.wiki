@@ -5,7 +5,7 @@
 
 ---
 
-* [What is JABS](About)
+* [About JABS](About)
 * [Reasons and Motivation](./About#reasons-and-motivation)
 * [CLI Usage](cli)
 * [Wrappers](wrappers)
