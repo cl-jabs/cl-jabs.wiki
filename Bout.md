@@ -1,7 +1,7 @@
 # Definition
 
 You can define bouts in 4 places:
-* directly in `defproject` project definition in buildfile (`build.jab` by default.) [see the project documentation](doc/project.md)
+* directly in `defproject` project definition in buildfile (`build.jab` by default.) [see the project documentation](Project)
 * directly in buildfile as separate definition `defbout`
 * in local bouts direcotory: `<project_path>/.jabs/share/bouts/<bout_name>.mch`
 * in system bouts directory: `<jabs_share_dir>/bouts/<bout_name>.mch`
