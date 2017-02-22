@@ -43,5 +43,6 @@
 * [Common Functions](Common-Functions)
 * [Standard Tools](Tools)
 * [OS Level Tools](OS-Tools)
+* [Files and Directories](Files-And-Direcotires)
 * [Logging](Logging)
 * [Hakcking](Hacking)
