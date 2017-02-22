@@ -1,6 +1,4 @@
-# Targets
-
-## Definition
+# Definition
 
 You can define hits in 2 places:
 * directly in `defproject` project definition in buildfile (`build.jab` by default.) [see the project documentation](doc/project.md)
@@ -8,7 +6,7 @@ You can define hits in 2 places:
 * in local hits direcotory: `<project_path>/.jabs/share/hits/<hit_name>.hit`
 * in system hits directory: `<jabs_share_dir>/hits/<hit_name>.hit`
 
-## Syntax
+# Syntax
 
 You can define hit globally, of just for one project, and for all projects
 
