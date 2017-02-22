@@ -19,6 +19,6 @@ b. **install it locally**
 user@host cl-jabs $ ./promoter install --prefix ~/bin
 ```
 
-c. of course, you can use jab from current directory without installation
+_NOTE:_ of course, you can use [jab](Wrappers%3Ajab) and other wrappers from current directory without installation
 
-Also, you can set `--bindir`, `--libdir`, `--sysconfigdir`, `--datarootdir`, `--docdir` and `--mandir` during installation
+**Also**, you can set `--bindir`, `--libdir`, `--sysconfigdir`, `--datarootdir`, `--docdir` and `--mandir` during installation
