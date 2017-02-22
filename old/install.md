@@ -5,18 +5,18 @@
 
 ```
 cd /where/you/cloned/your/cl-jabs/
-user@host cl-jabs $ ./bootstrap.sh
+user@host cl-jabs $ ./promoter build
 ```
 
 # Install
 a. **install it globally**
 ```
-root@host cl-jabs # ./jab --self-install --prefix=/usr/local
+root@host cl-jabs # ./promoter install --prefix=/usr/local
 ```
 
 b. **install it locally**
 ```
-user@host cl-jabs $ ./jab --self-install --prefix=~/bin
+user@host cl-jabs $ ./promoter install --prefix=~/bin
 ```
 
 c. of course, you can use jab from current directory without installation
