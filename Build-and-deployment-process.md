@@ -15,8 +15,8 @@ Build/deployment process implemented with core plugins and consists of steps. He
   1. Run `*pre-run-project-hook*`
     1. Run code, linked to symbols bound in defproject
     2. Load project-specific plugins
-    3. Initializing JABS [Skeleton](Skeleton) for project (via [Skeleton Core Plugin](Plugins:Core:jabs-skeleton))
+    3. Initializing JABS [Skeleton](Skeleton) for project (via [Skeleton Core Plugin](Plugins%3ACore%3Ajabs-skeleton))
     4. Run ASDF compatibility layer
-    5. Run JABS [Bout](Bout) for project (via [Bout Core Plugin](Plugins:Core:jabs-bout))
-      1. Run JABS [Round](Round)s for project (via [Round Core Plugin](Plugins:Core:jabs-round))
-        1. Run JABS [Hit](Hit)s for project (via [Hit Core Plugin](Plugins:Core:jabs-hit))
+    5. Run JABS [Bout](Bout) for project (via [Bout Core Plugin](Plugins%3ACore%3Ajabs-bout))
+      1. Run JABS [Round](Round)s for project (via [Round Core Plugin](Plugins%3ACore%3Ajabs-round))
+        1. Run JABS [Hit](Hit)s for project (via [Hit Core Plugin](Plugins%3ACore%3Ajabs-hit))

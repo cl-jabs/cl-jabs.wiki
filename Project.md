@@ -1,4 +1,4 @@
-_Project_ is basic stuff in JABS. It defines project, which should be launched or loaded as dependency. Project can be defined with `defproject` macro. It's syntax can be extended, but backward compatible with [ASDF](https://common-lisp.net/project/asdf/)'s `defsystem` macro (implemented as [jabs-asdf](Plugins:Core:jabs-asdf) core plugin).
+_Project_ is basic stuff in JABS. It defines project, which should be launched or loaded as dependency. Project can be defined with `defproject` macro. It's syntax can be extended, but backward compatible with [ASDF](https://common-lisp.net/project/asdf/)'s `defsystem` macro (implemented as [jabs-asdf](Plugins%3ACore%3Ajabs-asdf) core plugin).
 
 # Loading modes
 
@@ -6,7 +6,7 @@ Project can be launched (validating, solving and loading dependencies, compilati
 
 # Definition
 
-Project can be defined with `defproject` macro. It has no completed syntax, because syntax could be extended with external plugins, or, also, directly in buildfile by user. Basically defined only three symbols in `defproject`: `name`, `description`, `pathname` and `plugins`. Other symbols defined in core or other plugins (see [jabs-asdf](Plugins:Core:jabs-asdf), [jabs-bout](Plugins:Core:jabs-bout), [jabs-depmanager](Plugins:Core:jabs-depmanager), [jabs-doc](Plugins:Core:jabs-doc), [jabs-hit](Plugins:Core:jabs-hit), [jabs-operations](Plugins:Core:jabs-operations), [jabs-round](Plugins:Core:jabs-round), [jabs-skeleton](Plugins:Core:jabs-skeleton) and [jabs-test](Plugins:Core:jabs-test) core plugins for additional information)
+Project can be defined with `defproject` macro. It has no completed syntax, because syntax could be extended with external plugins, or, also, directly in buildfile by user. Basically defined only three symbols in `defproject`: `name`, `description`, `pathname` and `plugins`. Other symbols defined in core or other plugins (see [jabs-asdf](Plugins%3ACore%3Ajabs-asdf), [jabs-bout](Plugins%3ACore%3Ajabs-bout), [jabs-depmanager](Plugins%3ACore%3Ajabs-depmanager), [jabs-doc](Plugins%3ACore%3Ajabs-doc), [jabs-hit](Plugins%3ACore%3Ajabs-hit), [jabs-operations](Plugins%3ACore%3Ajabs-operations), [jabs-round](Plugins%3ACore%3Ajabs-round), [jabs-skeleton](Plugins%3ACore%3Ajabs-skeleton) and [jabs-test](Plugins%3ACore%3Ajabs-test) core plugins for additional information)
 
 ## Example
 ```lisp

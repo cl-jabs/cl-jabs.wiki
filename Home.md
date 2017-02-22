@@ -16,21 +16,21 @@
 * [Project](Project)
 * [Plugins](Plugins)
   * Core
-    * [jabs-asdf](Plugins:Core:jabs-asdf)
-    * [jabs-bout](Plugins:Core:jabs-bout)
-    * [jabs-depmanager](Plugins:Core:jabs-depmanager)
-    * [jabs-doc](Plugins:Core:jabs-doc)
-    * [jabs-hit](Plugins:Core:jabs-hit)
-    * [jabs-operations](Plugins:Core:jabs-operations)
-    * [jabs-round](Plugins:Core:jabs-round)
-    * [jabs-skeleton](Plugins:Core:jabs-skeleton)
-    * [jabs-test](Plugins:Core:jabs-test)
+    * [jabs-asdf](Plugins%3ACore%3Ajabs-asdf)
+    * [jabs-bout](Plugins%3ACore%3Ajabs-bout)
+    * [jabs-depmanager](Plugins%3ACore%3Ajabs-depmanager)
+    * [jabs-doc](Plugins%3ACore%3Ajabs-doc)
+    * [jabs-hit](Plugins%3ACore%3Ajabs-hit)
+    * [jabs-operations](Plugins%3ACore%3Ajabs-operations)
+    * [jabs-round](Plugins%3ACore%3Ajabs-round)
+    * [jabs-skeleton](Plugins%3ACore%3Ajabs-skeleton)
+    * [jabs-test](Plugins%3ACore%3Ajabs-test)
   * Generic
-    * [tmpl](Plugins:generic:tmpl)
+    * [tmpl](Plugins%3AGeneric%3Atmpl)
   * Repository
-    * [Quicklisp](Plugins:Repository:quicklisp)
+    * [Quicklisp](Plugins%3ARepository%3Aquicklisp)
   * Test
-    * [FiveAM](Plugins:Test:fiveam)
+    * [FiveAM](Plugins%3ATest%3Afiveam)
   * Test Report
     * ???
 * [Common Functions](Common-Functions)
