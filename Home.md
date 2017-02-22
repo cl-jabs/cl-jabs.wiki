@@ -11,9 +11,13 @@
 * [Wrappers](wrappers)
   * [jn.sh](wrappers%3Ajn.sh)
   * [jab](wrappers%3Ajab)
-  * jabslime
+  * jabslime (planned)
 * [Build/Deployment Process](Build-and-deployment-process)
 * [Project](Project)
+* [Skeleton](Skeleton)
+* [Bout](Bout)
+* [Round](Round)
+* [Hit](Hit)
 * [Plugins](Plugins)
   * Core
     * [jabs-asdf](Plugins%3ACore%3Ajabs-asdf)
@@ -27,12 +31,16 @@
     * [jabs-test](Plugins%3ACore%3Ajabs-test)
   * Generic
     * [tmpl](Plugins%3AGeneric%3Atmpl)
+    * [make-binary](Plugins%3AGeneric%3Amake-binary)
+    * [swank](Plugins%3AGeneric%3Aswank)
   * Repository
     * [Quicklisp](Plugins%3ARepository%3Aquicklisp)
   * Test
     * [FiveAM](Plugins%3ATest%3Afiveam)
+    * ASDF (planned)
   * Test Report
-    * ???
+    * ---
 * [Common Functions](Common-Functions)
 * [Standard Tools](Tools)
+* [OS Level Tools](OS-Tools)
 * [Logging](Logging)
