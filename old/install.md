@@ -1,16 +1,14 @@
-# Installation
+# Getting repository
+* from git <code>git clone https://github.com/cl-jabs/cl-jabs.git</code>
 
-## Getting repository
-* from git <code>git clone https://github.com/cosmonaut-ok/cl-jabs.git</code>
-
-## Preparing
+# Preparing
 
 ```
 cd /where/you/cloned/your/cl-jabs/
 user@host cl-jabs $ ./bootstrap.sh
 ```
 
-## Install
+# Install
 a. **install it globally**
 ```
 root@host cl-jabs # ./jab --self-install --prefix=/usr/local
