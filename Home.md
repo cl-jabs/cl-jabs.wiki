@@ -19,7 +19,7 @@
 * [Round](Round)
 * [Hit](Hit)
 * [Plugins](Plugins)
-  * Core
+  * [Core](Plugins%3ACore)
     * [jabs-asdf](Plugins%3ACore%3Ajabs-asdf)
     * [jabs-bout](Plugins%3ACore%3Ajabs-bout)
     * [jabs-depmanager](Plugins%3ACore%3Ajabs-depmanager)
@@ -29,16 +29,16 @@
     * [jabs-round](Plugins%3ACore%3Ajabs-round)
     * [jabs-skeleton](Plugins%3ACore%3Ajabs-skeleton)
     * [jabs-test](Plugins%3ACore%3Ajabs-test)
-  * Generic
+  * [Generic](Plugins%3AGeneric)
     * [tmpl](Plugins%3AGeneric%3Atmpl)
     * [make-binary](Plugins%3AGeneric%3Amake-binary)
     * [swank](Plugins%3AGeneric%3Aswank)
-  * Repository
+  * [Repository](Plugins%3ARepository)
     * [Quicklisp](Plugins%3ARepository%3Aquicklisp)
-  * Test
+  * [Test](Plugins%3ATest)
     * [FiveAM](Plugins%3ATest%3Afiveam)
     * ASDF (planned)
-  * Test Report
+  * Report
     * ---
 * [Common Functions](Common-Functions)
 * [Standard Tools](Tools)
