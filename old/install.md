@@ -16,7 +16,7 @@ root@host cl-jabs # ./promoter install --prefix=/usr/local
 
 b. **install it locally**
 ```
-user@host cl-jabs $ ./promoter install --prefix=~/bin
+user@host cl-jabs $ ./promoter install --prefix ~/bin
 ```
 
 c. of course, you can use jab from current directory without installation
