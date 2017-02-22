@@ -9,8 +9,8 @@
 * [Reasons and Motivation](About#reasons-and-motivation)
 * [CLI Usage](cli)
 * [Wrappers](wrappers)
-  * [jn.sh](wrappers:jn.sh)
-  * [jab](wrappers:jab)
+  * [jn.sh](wrappers%3Ajn.sh)
+  * [jab](wrappers%3Ajab)
   * jabslime
 * [Build/Deployment Process](Build-and-deployment-process)
 * [Project](Project)
