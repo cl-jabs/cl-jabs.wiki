@@ -1,6 +1,6 @@
-## Directories
+# Directories
 
-### Global directories
+## Global directories
 
 * bin/ - wrapper binary files and scripts
 * etc/ - configuration directory
@@ -16,7 +16,7 @@
 * src/ - JABS and core plugins files
 * test/ - test files
 
-### User directories
+## User directories
 
 * \<USER_HOME\>/.jabs/
   * bouts/
@@ -27,7 +27,7 @@
   * rounds/
   * skeletons/
 
-### Local project direcotories
+## Local project direcotories
 
 \<path/to/project/\>/.jabs/
   * bouts/
@@ -38,9 +38,9 @@
   * rounds/
   * skeletons/
 
-## Configfiles
+# Configfiles
 
-### Global configfiles
+## Global configfiles
 
 * \<PREFIX\>/etc/jabs.conf - Set of options for jabs (overrides by CLI options)
 * \<PREFIX\>/etc/alias.conf (v.0.2+) - Set of variables and its values for JABS preprocessor
