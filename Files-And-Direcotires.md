@@ -29,7 +29,7 @@
 
 ## Local project direcotories
 
-\<path/to/project/\>/.jabs/
+* \<path/to/project/\>/.jabs/
   * bouts/
   * hits/
   * images/
