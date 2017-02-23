@@ -8,10 +8,6 @@ Initially JABS project definition looks, like asdf system and `defproject`'s gra
 
 Once, I started to develop one science project. It's very dynamic project with a lot of meta-programming stuff, so it requires to be covered by tests and to develop interactively with slime. I've wrote some peace of code to mange it, but some one day some requirements changed and I had to rewrite that peace of code (because, some parts were hardcoded there). Than I saw on that peace of code and thought: why I can't do all that stuff with one phrase, like `oh lisp, please, start swank for me`? Why I have to write a lot of code for very common operations? Every time. That was first day of JABS. So, now, I can say: `jab --serve` and load project with swank, can say `hey, lisp! Here are my local libraries, here is quicklisp and here is my project's dependencies. Just resolve all that stuff`, or `oops, I wrote my tests with different test engines. Do something` and so on and so on. It's very extensible system, which is just begins to evolve :)
 
-## A word about wrappers
-
-JABS designed to run in different modes: interactive, non-interactive, quiet, verbose, with many controls or simple commands. So, it's bad idea to run it just as lisp script. Much better to use wrappers
-
 ## See also
 * [Naming and Convensions](Naming-And-Convensions)
 * [Build/Deploy Process](Build-and-deployment-process)
