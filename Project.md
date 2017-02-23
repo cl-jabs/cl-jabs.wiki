@@ -1,4 +1,4 @@
-_Project_ is basic stuff in JABS. It defines project, which should be launched or loaded as dependency. Project can be defined with `defproject` macro. It's syntax can be extended, but backward compatible with [ASDF](https://common-lisp.net/project/asdf/)'s `defsystem` macro (implemented as [jabs-asdf](Plugins%3ACore%3Ajabs-asdf) core plugin).
+_Project_ is basic stuff in JABS. It defines project, which should be launched for build/test/deploy or loaded as dependency. Project can be defined with `defproject` macro. It's syntax can be extended, but backward compatible with [ASDF](https://common-lisp.net/project/asdf/)'s `defsystem` macro (implemented as [jabs-asdf](Plugins%3ACore%3Ajabs-asdf) core plugin).
 
 # Loading modes
 
