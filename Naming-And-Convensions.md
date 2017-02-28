@@ -1,4 +1,4 @@
-I didn't want to spend my time to name a tool. So, named it `Just Another Build System`. But, it's abbreviation is **JABS**. Erm... like boxing [jabs](Wrappers:jab). I found it funny, so most of other terms were taken from boxing too: `bout`, `round`, `hit`, `promoter` etc. It could be good idea to use similar conversions in feature.
+I didn't want to spend my time to name a tool. So, named it `Just Another Build System`. But, it's abbreviation is **JABS**. Erm... like boxing [jabs](http://en.wikipedia.org/jab). I found it funny, so most of other terms were taken from boxing too: `bout`, `round`, `hit`, `promoter` etc. It could be good idea to use similar conversions in feature.
 
 ## ``at`` notation
 

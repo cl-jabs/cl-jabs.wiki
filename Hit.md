@@ -1,34 +1,35 @@
+_Hit_ is basic logical unit in JABS. It's just a peace of lisp code, which performs some single operation (Ex. run unit tests, load dependencies or project plugins, compile or load project etc. Hits used as logical units in [rounds](./Round) and launched sequentially one-by-one . So, when you withing new hit(s), and inseting it into round, please, be patient and insert it to right place there.
+
+Also, planning to make dependency-based (Makefile-like) hits launching without bouts and rounds (it should be an alternative to bout/round/hit conception).
+
 # Definition
 
-You can define hits in 2 places:
-* directly in `defproject` project definition in buildfile (`build.jab` by default.) [see the project documentation](doc/project.md)
+You can define hits in 4 places:
 * directly in buildfile as separate definition `defhit`
 * in local hits direcotory: `<project_path>/.jabs/share/hits/<hit_name>.hit`
+* in user's home hits directory: `${HOME}/.jabs/share/hits/<hit_name>.hit`
 * in system hits directory: `<jabs_share_dir>/hits/<hit_name>.hit`
 
 # Syntax
 
-You can define hit globally, of just for one project, and for all projects
-
-* inline in `defproject`:
-```
-(defproject :test-project
-...
-:hits ((:foo-hit :depends-on (:bar-hit) (here (will (be (some code))))))
-...
-)
-```
-
 * as `defhit`
 ```
-(defhit :baz-hit (:test-project) ;; leave second argument empty for global hits
-  :depends-on (:foo-dep-hit :bar-dep-hit)
-  (here (will (be (the code)))))
+(defhit :foo-hit ()                ; second argument is for dependencies list. Not implemented yet
+  (format t "Hello foo world!~%")) ; hit body
 ```
-* in separate file (in local or system hits directory)
+
+* in separate file (in local, user's or system hits directory)
 
 ```
-(qux-hit ()
-  :depends-on (:qux-dep-hit)
-  (here (will (be (the code)))))
+(bar-hit ()
+  (format t "Hello foo world!~%"))
 ```
+
+# Functions and variables
+
+* `*jabs-hit-directories*` - list of directories, where JABS searches for hit directories. User can push additional there
+* `find-hit <name>` - find hit by name (loads hit file, if not loaded yet).
+* `defhit` - macro to define hit
+* `insert-hit` [hit-name round-name] - add hit to round as first round
+* `append-hit` [hit-name round-name] - add hit to round as last round
+* `delete-hit` [hit-name round-name] - delete hit from round

@@ -5,7 +5,7 @@ _Skelethon_ - files and directories placement template, which used during build 
 You can define skeletons in 4 ways places:
 * directly in buildfile, using `defskeleton` macro
 * in local skeletons direcotory: `<project_path>/.jabs/share/skeletons/<skeleton_name>.skl`
-* in user home directory: `<USER_HOME>/.jabs/skeletons/<skeleton_name>.skl`
+* in user's home directory: `${HOME}/.jabs/skeletons/<skeleton_name>.skl`
 * in system skeletons directory: `<jabs_share_dir>/skeletons/<skeleton_name>.skl`
 
 # Syntax
@@ -14,7 +14,7 @@ Skelethons has 2 types of directories and files: required and optional. So, if y
 
 * as `defskeleton`
 ```
-(defskeleton :baz-skeleton
+(defskeleton :foo-skeleton
   :src ("src" :required) ;; TODO: add working mode definition
   :lib "lib"
   :doc ("doc" :required)
@@ -32,7 +32,7 @@ Skelethons has 2 types of directories and files: required and optional. So, if y
 * in separate file (in local, user's home or system skeletons directory)
 
 ```
-(qux-skeleton
+(bar-skeleton
   :src ("src" :required) ;; TODO: add working mode definition
   :lib "lib"
   :doc ("doc" :required)
@@ -49,6 +49,38 @@ Skelethons has 2 types of directories and files: required and optional. So, if y
 # Files and directories, can be defined with skeletons
 
 `name`, `src`, `bin`, `lib`, `doc`, `share`, `test`, `contrib`, `conf`, `public`, `script`, `cache`, `log`, `opt`, `tmp` `target`, `readme-file`, `license-file`, `install-file`
+
+# Functions and variables
+
+* `*jabs-skeleton-directories*` - list of directories, where JABS searches for skeleton files. User can push additional there
+* `*jabs-default-skeleton-name*` - default skeleton name
+* `defskeleton` - macro to define skeleton
+* `find-skeleton <name>` - find skeleton by name
+* `find-project-skeleton <project_object>` - find skeleton, set for corresponding project (fallback to default)
+
+**Get corresponding skeleton's file/directory path**
+
+* `get-skeleton-name <skeleton_object>`
+* `get-skeleton-src <skeleton_object>`
+* `get-skeleton-bin <skeleton_object>`
+* `get-skeleton-lib <skeleton_object>`
+* `get-skeleton-doc <skeleton_object>`
+* `get-skeleton-share <skeleton_object>`
+* `get-skeleton-test <skeleton_object>`
+* `get-skeleton-contrib <skeleton_object>`
+* `get-skeleton-conf <skeleton_object>`
+* `get-skeleton-public <skeleton_object>`
+* `get-skeleton-script <skeleton_object>`
+* `get-skeleton-cache <skeleton_object>`
+* `get-skeleton-log <skeleton_object>`
+* `get-skeleton-template <skeleton_object>`
+* `get-skeleton-opt <skeleton_object>`
+* `get-skeleton-tmp <skeleton_object>`
+* `get-skeleton-target <skeleton_object>`
+* `get-skeleton-readme-file <skeleton_object>`
+* `get-skeleton-license-file <skeleton_object>`
+* `get-skeleton-install-file <skeleton_object>`
+
 
 # Hacking
 
