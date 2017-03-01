@@ -29,3 +29,17 @@ Project can be defined with `defproject` macro. It has no completed syntax, beca
   :components ((:file "package")
                (:file "foo")))
 ```
+# Variables and Functions
+
+* `*jabs-current-project*` - current project object, with what we operate. Used in hits and plugins
+* `*jabs-project-to-run*` - 
+* `find-project <name>` - find project by name
+* `bind-project-symbol <symbol> <function>` - defines new symbol for `defproject` and binds some function to this symbol
+* `defproject` - defines project
+* `project-slot-value` - slot value of project object
+ 
+## Hooks
+* `*define-project-hook*` - runs, right after project defined. Accepts project object as argument
+* `*pre-run-project-hook*` - runs right before project run. Accepts project object as argument
+* `*run-project-hook*` - runs during project run. Accepts project object as argument
+* `*post-run-project-hook*` - runs right after project run. Accepts project object as argument
