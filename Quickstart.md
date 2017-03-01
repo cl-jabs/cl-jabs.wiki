@@ -11,9 +11,9 @@
 
 3. Install system wild (optionally):
  ```bash
- sudo ln -s $PWD/src/wrappers/jn/jab /usr/local/bin/
+ sudo ./promoter install [--prefix=/usr/local]
  ```
-    NOTE: `jab` util is your friend
+    NOTE: `jab` command is your friend
 
 # Generate and prepare project
 
