@@ -25,7 +25,7 @@
     * [jabs-asdf](Plugins%3ACore%3Ajabs-asdf)
     * [jabs-bout](Plugins%3ACore%3Ajabs-bout)
     * [jabs-depmanager](Plugins%3ACore%3Ajabs-depmanager)
-    * [jabs-doc](Plugins%3ACore%3Ajabs-doc)
+    * jabs-doc (planned)
     * [jabs-hit](Plugins%3ACore%3Ajabs-hit)
     * [jabs-operations](Plugins%3ACore%3Ajabs-operations)
     * [jabs-round](Plugins%3ACore%3Ajabs-round)
