@@ -1,3 +1,5 @@
+jabs-skeleton is [core plugin](Plugins%3ACore), that implements jabs [skeleton](./Skeleton) feature.
+
 # Functions and variables
 
 * `*jabs-skeleton-directories*` - list of directories, where JABS searches for skeleton files. User can push additional there
