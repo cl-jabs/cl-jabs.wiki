@@ -8,6 +8,7 @@
 * [About JABS](About)
   * [Reasons and Motivation](About#reasons-and-motivation)
 * **[Getting and Installation](Install)**
+* [Basic Grammar](Basic-Grammar)
 * [CLI Usage](cli)
 * [Files and Directories](Files-And-Direcotires)
 * [Wrappers](wrappers)
