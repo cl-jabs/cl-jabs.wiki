@@ -1,4 +1,4 @@
-*jabs-round* is [core plugin], that implements jabs [round](./Round) feature
+*jabs-round* is [core plugin](Plugins%3ACore), that implements jabs [round](./Round) feature
 
 # Functions and variables
 
