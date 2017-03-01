@@ -45,15 +45,15 @@ Real example:
 
 
 
-| Type        | Description |
-|:------------|:------------|
-| core        | Service type for core plugins |
-| generic     | Type for genecit usage. No special requirements |
-| repository  | Type for dependencies repositories management |
-| test        | Type for plugins to perform testing with dieerent test frameworks/engines |
-| test-report | Type to generate test reports |
-| package     | Type to perform project packaging to prepare to it's deployment to local or remote repository|
-| deployment  | Type to perform projects deployment to some type of binary packages repository |
+| Type                   | Description |
+|:-----------------------|:------------|
+| core                   | Service type for core plugins |
+| generic                | Type for genecit usage. No special requirements |
+| repository             | Type for dependencies repositories management |
+| test                   | Type for plugins to perform testing with dieerent test frameworks/engines |
+| test-report (planning) | Type to generate test reports |
+| package (planning)     | Type to perform project packaging to prepare to it's deployment to local or remote repository|
+| deployment (planning)  | Type to perform projects deployment to some type of binary packages repository |
 
 # Plugin names and marking
 
