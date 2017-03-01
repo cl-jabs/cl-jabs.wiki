@@ -7,16 +7,17 @@ Every plugin must be one, of available types. Plugin type means, that plugin mus
 ## Custom plugin type definition
 
 Custom plugin type can be defined with `define-plugin-type` macro. Syntax:
+*1st* argument is plugin type name, *2nd* argument is attbibude for project object, *&body* is plugin validator
 
 ```lisp
-(define-plugin-type :custom-plugin variable-for-plugin-object             ; plugin name and variable to be used
-  ;; define name of plugin                                                ; in plugin validation part
-  (let ((plugin-package-name                                              ;
-	 (eval (append '(concatenate-symbol *jabs-universal-delimiter*)   ; plugin type validation part
-		       (list (get-plugin-name plugin))                    ; it means, that this code must
-		       (list (get-plugin-type plugin))                    ; give `true` value avter evaluation
-		       +jabs-plugin-namespace+))))                        ;
-    ;; check, if package with plugin name exists                          ; code evaluates right after plugin loaing
+(define-plugin-type :custom-plugin-type variable-for-plugin-object     ; plugin type name and variable to be used
+  ;; define name of plugin                                             ; in plugin validation part
+  (let ((plugin-package-name                                           ;
+        (eval (append '(concatenate-symbol *jabs-universal-delimiter*) ; plugin type validation part
+                       (list (get-plugin-name plugin))                 ; it means, that this code must
+                       (list (get-plugin-type plugin))                 ; give `true` value avter evaluation
+                       +jabs-plugin-namespace+))))                     ;
+    ;; check, if package with plugin name exists                       ; code evaluates right after plugin loaing
     (find-package plugin-package-name)))
 ```
 
