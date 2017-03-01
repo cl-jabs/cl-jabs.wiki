@@ -13,7 +13,7 @@
  ```bash
  sudo ./promoter install [--prefix=/usr/local]
  ```
-    NOTE: `jab` command is your friend
+    **NOTE:** `jab` command is your friend
 
 # Generate and prepare project
 
