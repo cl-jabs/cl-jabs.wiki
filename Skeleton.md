@@ -10,7 +10,7 @@ You can define skeletons in 4 ways places:
 
 # Syntax
 
-Skelethons has 2 types of directories and files: required and optional. So, if you initializing skeleton, you can initialize just only required direcotories or initialize all directories forced
+Skelethons has 2 types of directories and files: required and optional. So, if you initializing skeleton, you can initialize just only required direcotories or initialize all directories forced.
 
 * as `defskeleton`
 ```
@@ -44,6 +44,18 @@ Skelethons has 2 types of directories and files: required and optional. So, if y
   :readme-file "README"
   :license-file "LICENSE"
   :install-file "INSTALL")
+```
+## Set in project
+
+Skeleton can be set for project with `:skeleton` keyword:
+```lisp
+(defproject :foo-project
+  ...
+  :skeleton :bar-skeleton
+  ;; or at your option
+  :skeleton (:bar-skeleton :force)
+  ...
+  )
 ```
 
 # Files and directories, can be defined with skeletons
