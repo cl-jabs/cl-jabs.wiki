@@ -2,7 +2,7 @@ JABS can be extended with external plugins. It's plugins for different tasks, li
 
 # Plugin types
 
-Every plugin must be one, of available types. Plugin type means, that plugin must pass some requirements, predefined for this plugin type. It could be requirement to realize some API, has some functions of variables in plugin body etc. This requirements checks right after plugin loaded. There are several builtin plugin types, but, of course, user can define his/her own plugin types. Custom plugin types can be defined in other plugins, or directly in [build.jab](project.md#build.jab).
+Every plugin must be one, of available types. Plugin type means, that plugin must pass some requirements, predefined for this plugin type. It could be requirement to realize some API, has some functions of variables in plugin body etc. This requirements checks right after plugin loaded. There are several builtin plugin types, but, of course, user can define his/her own plugin types. Custom plugin types can be defined in other plugins, or directly in [build.jab](Project#build.jab).
 
 ## Custom plugin type definition
 
