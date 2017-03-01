@@ -1,4 +1,4 @@
-_Round_ is the logical operations block, used in [bouts](./Bout) as operation unit. Round consists of operation units, called [hits](./Hit), sequentially launched one-by-one. Hits has no dependencies of each other and ordered by sequence of it's launching. Rounds used to group hits as elementary operation units in logical subjects to add one more abstraction level. Every round can be changed by adding/removing hits to/from it. It allows to extend features and build steps without changing bout composition.
+_Round_ is the logical operations block, used in [bouts](./Bout) as operation unit. Round consists of operation units, called [hits](./Hit), sequentially launched one-by-one. Hits has no dependencies of each other and ordered by sequence of it's launching. Rounds used to group hits as elementary operation units in logical subjects to add one more abstraction level. Every round can be changed by adding/removing hits to/from it. It allows to extend features and build steps without changing bout composition. Round feature implemented with [core plugin](Plugins%3ACore), named [jabs-round](Plugins%3ACore%3Ajabs-round)
 
 # Definition
 
@@ -25,14 +25,6 @@ You can define rounds in 4 places:
   ...
   :clean)    ; Nth hit name
 ```
-
-# Functions and variables
-
-* `*jabs-round-directories*` - list of directories, where JABS searches for round files. User can push additional there
-* `find-round <name>` - find round by name (loads round files, if not loaded yet)
-* `insert-round` [round-name bout-name] - add round to bout as first round
-* `append-round` [round-name bout-name] - add round to bout as last round
-* `delete-round` [round-name bout-name] - delete round from bout
 
 # Examples
 
