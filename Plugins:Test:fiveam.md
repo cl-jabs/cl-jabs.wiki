@@ -2,11 +2,8 @@
 
 # Usage
 
-* Mark required files to run them with fiveam plugin: put at the top of file line
-```lisp
-;;; -*- TestEngine: fiveam; -*-
-```
-* set fiveam@test as regular plugin:
+1. Mark required files to run them with fiveam plugin: put at the top of each your test file next line `;;; -*- TestEngine: fiveam; -*-`
+2. set fiveam@test as regular plugin:
 ```lisp
 (defproject :foo-project
   ...
