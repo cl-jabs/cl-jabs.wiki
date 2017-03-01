@@ -1,4 +1,4 @@
-_Bout_ is the main projects build/deploy cycle. If you launching your project, than you launching bout, bound to your porject. It consists of logical operations, called [rounds](./Round), sequentially launched one-by-one. Rounds has no dependencies of each other and ordered by sequence of it's launching.
+_Bout_ is the main projects build/deploy cycle. If you launching your project, than you launching bout, bound to your porject. It consists of logical operations, called [rounds](./Round), sequentially launched one-by-one. Rounds has no dependencies of each other and ordered by sequence of it's launching. Bout feature implemented with [core plugin](Plugins%3ACore), named [jabs-bout](Plugins%3ACore%3Ajabs-bout)
 
 # Definition
 
@@ -53,19 +53,6 @@ Default bout:
     :deploy
   )
 ```
-
-# Functions and variables
-
-`*jabs-default-bout-name*` - default bout name
-`*jabs-bout-directories*` - list of directories, where JABS searches for bouts. User can push additional there
-`defbout` - macro to define bout
-`find-bout <name>` - find bout by name. Loads bout files automatically, if not loaded yet.
-
-# CLI options
-
-`bouts=<bout-name1>,<bout-name2>,...` - specify custom bouts to run, instead of default, or set in `defproject`
-
-See also [jab](Wrappers%3AJab) wrapper to short bout naming
 
 # Pre-Defined bouts
 
