@@ -1,15 +1,4 @@
-(defmacro filter-project-test-plugins (project)
-(defgeneric get-project-test-files (project plugin)
-(defmethod get-project-test-files ((project project) (plugin plugin))
-(defgeneric run-single-test-with-plugins (name  project)
-(defmethod run-single-test-with-plugins (name (project project))
-(defgeneric run-single-suite-with-plugins (name project)
-(defmethod run-single-suite-with-plugins (name (project project))
-(defgeneric run-all-tests-with-plugins (project)
-(defmethod run-all-tests-with-plugins ((project project))
-;; defun register-test-report-format
-(defgeneric run-tests (project)
-(defmethod run-tests ((project project))
+*jabs-test* is [core plugin](Plugins%3ACore), that implements test running and reporting feature. It implements [test plugin type](Plugins%3ATest) with specific API, that should be implemented by test plugins to take part tests launching with selected test engine. Different tests for project can be written with different test engines (like, [clunit](http://tgutu.github.io/clunit/), [fiveam](https://common-lisp.net/project/fiveam/) etc. See list of test plugins at [home](./Home))
 
 # API
 
