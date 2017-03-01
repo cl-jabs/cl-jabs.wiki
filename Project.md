@@ -8,7 +8,9 @@ Project can be launched (validating, solving and loading dependencies, compilati
 
 Project can be defined with `defproject` macro. It has no completed syntax, because syntax could be extended with external plugins, or, also, directly in buildfile by user. Basically defined only three symbols in `defproject`: `name`, `description`, `pathname` and `plugins`. Other symbols defined in core or other plugins (see [jabs-asdf](Plugins%3ACore%3Ajabs-asdf), [jabs-bout](Plugins%3ACore%3Ajabs-bout), [jabs-depmanager](Plugins%3ACore%3Ajabs-depmanager), [jabs-doc](Plugins%3ACore%3Ajabs-doc), [jabs-hit](Plugins%3ACore%3Ajabs-hit), [jabs-operations](Plugins%3ACore%3Ajabs-operations), [jabs-round](Plugins%3ACore%3Ajabs-round), [jabs-skeleton](Plugins%3ACore%3Ajabs-skeleton) and [jabs-test](Plugins%3ACore%3Ajabs-test) core plugins for additional information)
 
-## Example
+# build.jab
+
+# Example
 ```lisp
 (defproject :foo-project
   :name "FOO-PROJECT"
