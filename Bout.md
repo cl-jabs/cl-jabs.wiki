@@ -26,7 +26,7 @@ You can define bouts in 4 places:
   :clean)   ; Nth round name
 ```
 
-# Defining bout in project
+## Set bout in project
 
 * bout can be set for [project](./Project), using additional projects symbol `:bout` with bout name as argument:
 
