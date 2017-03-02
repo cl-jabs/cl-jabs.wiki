@@ -1,5 +1,7 @@
 # Directories
 
+JABS system, config and data directories separated on 3 levels: global, user and project local directories. As usual, global overridden by user directories and user by project local. So, for example, if you place skeleton, named *foo.skl* to user and project local directory, it will be taken from project local directory.
+
 ## Global directories
 
 * bin/ - wrapper binary files and scripts
