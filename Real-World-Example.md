@@ -62,7 +62,7 @@ But, we need to create binary (because stumpwm initially designed to work as bin
 ```
 ...and, make binary:
 ```
-jab -t @make-binary
+jab -t @make-binary ;; because out default bout is ``default'', but we need to launch ``make-binary'' bout
 ```
 
 # Install stumpwm
