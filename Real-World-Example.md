@@ -1,4 +1,4 @@
-Some real world example, how to migrate from autotools/make/asdf to JABS. I decided to make an example with [StumpWM](https://github.com/stumpwm/stumpwm) - common lisp [tiling window manager](https://en.wikipedia.org/wiki/Tiling_window_manager). Its pure common lisp, but builds with autotools/make and [ASDF](https://common-lisp.net/project/asdf/). Let's move it to JABS!
+Some real world example, how to migrate from autotools/make/asdf to JABS. I decided to make an example with [StumpWM](https://github.com/stumpwm/stumpwm) - common lisp [tiling window manager](https://en.wikipedia.org/wiki/Tiling_window_manager). Its pure common lisp, but builds with autotools/make and [ASDF](https://common-lisp.net/project/asdf/). Let's move it to JABS ([here it is](https://github.com/cl-jabs/stumpwm))!
 
 # Get stumpwm original code
 
