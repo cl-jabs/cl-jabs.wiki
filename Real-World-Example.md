@@ -191,7 +191,7 @@ Install implemented with autotools, include a lot of configuration parameters: f
   :stumpwm-install)
 ```
 
-* Finally, implement ``clean'' target
+* Finally, implement ``stumpwm-clean'' hit and add it to ``clean'' round from ``clean'' bout
 ```lisp
 (defhit stumpwm-clean () ()
   (os-rm "stumpwm")
