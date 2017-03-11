@@ -154,7 +154,7 @@ Install implemented with autotools, include a lot of configuration parameters: f
 (defvar *strumpwm-data-dir* (merge-pathnames (make-pathname :directory '(:relative "stumpwm")) *datarootdir*))
 ```
 
-* finally, implement ``install'' action
+* Implement ``install'' action
 ```lisp
 (defhit stumpwm-install-binary () ()
   (if (file-exists-p "stumpwm") ; check, if binary file already exists
@@ -191,7 +191,7 @@ Install implemented with autotools, include a lot of configuration parameters: f
   :stumpwm-install)
 ```
 
-* Finally, implement ``stumpwm-clean'' hit and add it to ``clean'' round from ``clean'' bout
+* Finally, implement _stumpwm-clean_ hit and add it to _clean_ round from _clean_ bout
 ```lisp
 (defhit stumpwm-clean () ()
   (os-rm "stumpwm")
