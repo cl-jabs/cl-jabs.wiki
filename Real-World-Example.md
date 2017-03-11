@@ -73,28 +73,38 @@ Unfortunately, JABS still can't install projects locally out-of-the-box. It will
 ```lisp
 ;; implement ``makeinfo'' presence validation
 (defhit stumpwm-validate-makeinfo-presence () ()
-  (when (not (os-exec "which" '("makeinfo")))
+  (when (not (eq (os-exec "which" '("makeinfo") :output nil) 0))
     (jlog:crit "There is no ``makeinfo'' present in your system. Please, install it firstly")))
 
 ;; implement ``xdpyinfo'' presence validation
 (defhit stumpwm-validate-xdpyinfo-presence () ()
-  (when (not (os-exec "which" '("xdpyinfo")))
+  (when (not (eq (os-exec "which" '("xdpyinfo") :output nil) 0))
     (jlog:err "There is no ``xdpyinfo'' present in your system. Please, install it for xinerama support")))
 
-;; append ``stumpwm-validate-makeinfo-presence'' and ``stumpwm-validate-xdpyinfo-presence'' hits to ``validate'' round
+;; append ``stumpwm-validate-makeinfo-presence''
+;; and ``stumpwm-validate-xdpyinfo-presence'' hits
+;; to ``validate'' round
 (append-hit :stumpwm-validate-makeinfo-presence :validate)
 (append-hit :stumpwm-validate-xdpyinfo-presence :validate)
 ```
 * implement stumpwm documentation generation
 
 ```lisp
+;; implement stumpwm.texi from Makefile
+(defhit stumpwm-texi () ()
+  (load "manual.lisp")
+  ;; there is no package, named ``stumpwm''
+  ;; at hit defining time. So, we just
+  ;; make function symbol and call it
+  ;; at hit call, but not definition time
+  (funcall                              ; call function symbol
+   (eval `(function ,(tools@jabs:tosymbol :generate-manual :stumpwm))) ; create function symbol
+   )
+  )
+
 ;; implement target stumpwm.info from Makefile
 (defhit stumpwm-info () ()
   (os-exec "makeinfo" '("stumpwm.texi")))
-
-;; implement stumpwm.texi from Makefile
-(defhit stumpwm-texi () ()
-  (os-exec "sbcl" '("--eval" "\"(progn (load \\\"load-stumpwm.lisp\\\") (load \\\"manual.lisp\\\"))\"" "--eval" "\"(progn (stumpwm::generate-manual) (sb-ext:quit))\"")))
 ```
 
 * implement _install_ action
@@ -110,83 +120,87 @@ Install implemented with autotools, include a lot of configuration parameters: f
 ;; redefine it immediately
 (process-jabs-cli-parameter "prefix")
 
-(defvar *bindir* (merge-pathnames *prefix* (make-pathname :directory '(:relative "bin"))))
+(defvar *bindir* (merge-pathnames (make-pathname :directory '(:relative "bin")) *prefix*))
 (bind-jabs-cli-parameter
  "bindir"
  #'(lambda (x)
      (setf *bindir* (pathname-as-directory (parse-namestring (car x))))))
 
-(defvar *datarootdir* (merge-pathnames *prefix* (make-pathname :directory '(:relative "share"))))
+(defvar *datarootdir* (merge-pathnames (make-pathname :directory '(:relative "share")) *prefix*))
 (bind-jabs-cli-parameter
  "datarootdir"
  #'(lambda (x)
      (setf *datarootdir* (pathname-as-directory (parse-namestring (car x))))))
 
-(defvar *infodir* (merge-pathnames *datarootdir* (make-pathname :directory '(:relative "info"))))
+(defvar *infodir* (merge-pathnames (make-pathname :directory '(:relative "info")) *datarootdir*))
 (bind-jabs-cli-parameter
  "infodir"
  #'(lambda (x)
      (setf *infodir* (pathname-as-directory (parse-namestring (car x))))))
 
-(defvar *stumpwm-module-dir* (merge-pathnames 
-                              (user-homedir-pathname) 
-                              (make-pathname :directory '(:relative ".stumpwm.d" "modules")))) 
-(bind-jabs-cli-parameter 
- "stumpwm-modules-dir" 
- #'(lambda (x) 
+(defvar *stumpwm-module-dir* (merge-pathnames
+                              (make-pathname :directory '(:relative ".stumpwm.d" "modules"))
+                              (user-homedir-pathname)))
+(bind-jabs-cli-parameter
+ "stumpwm-modules-dir"
+ #'(lambda (x)
      (setf *stumpwm-module-dir* (pathname-as-directory (parse-namestring (car x))))))
 ```
 
 * ...and some unconfigurable variables
 
 ```lisp
-(defvar *strumpwm-asdf-dir* *jabs-run-directory*)
-(defvar *strumpwm-data-dir* (merge-pathnames *datarootdir* (make-pathname :directory '(:relative "stumpwm"))))
+(defvar *strumpwm-asdf-dir* +jabs-run-directory+)
+(defvar *strumpwm-data-dir* (merge-pathnames (make-pathname :directory '(:relative "stumpwm")) *datarootdir*))
 ```
 
 * finally, implement ``install'' action
 ```lisp
 (defhit stumpwm-install-binary () ()
   (if (file-exists-p "stumpwm") ; check, if binary file already exists
-    (progn
-      (os-cp "stumpwm" *bindir*)
-      (os-exec "chmod" (list "+x" (make-pathname :directory (pathname-directory *bindir*) :name "stumpwm"))))
-    (jlog:crit "Can not find "stumpwm" binary. Please, make binary first"))
-)
+      (progn
+        (os-cp "stumpwm" *bindir* :force t)
+        (os-exec "chmod" (list "+x" (tostr (make-pathname :directory (pathname-directory (pathname-as-directory *bindir*)) :name "stumpwm")))))
+    (jlog:crit "Can not find ``stumpwm'' binary. Please, make binary first"))
+  )
 
 (defhit stumpwm-install-info () ()
-  (os-cp "stumpwm.info" *infodir*)
+  (os-mkdir *infodir*)
+  (os-cp "stumpwm.info" *infodir* :force t)
   (os-exec "install-info" (list (format nil "--info-dir=~a" *infodir*) (format nil "~a/stumpwm.info" *infodir*))))
 ```
 
-* Create installation rounds to build and install stumpwm
+* Create installation bout and rounds to build and install stumpwm
 
 ```lisp
 (defround :stumpwm-build-info
   :stumpwm-texi
   :stumpwm-info)
+;; add :stumpwm-build-info as part of compile round
+;; append it to end of round
 (append-hit :stumpwm-build-info :compile)
 
 (defround :stumpwm-install
   :stumpwm-install-binary
   :stumpwm-install-info)
-```
 
-* Create separate bout install-stumpwm (option 1)
-```
 (defbout :install-stumpwm
   :validate
   :initialize
-  :stumpwm-install
-)
+  :compile
+  :stumpwm-install)
 ```
 
-* Append round to `default` bout
-```lisp
-(append-round :install-stumpwm :default)
+* Operate, build, install
+```bash
+user@host $ jab # run ``default'' bout to develop, test etc
+user@host $ jab -t @make-binary # run ``make-binary'' bout to make ``stumpwm'' binary
+user@host $ jab -t @install-stumpwm # run ``install-stumpwm'' to install stumpwm to system
+## options -Dprefix=/prefix, -Dbindir=/bindir etc allowed to configure prefix, bindir etc
 ```
 
 # Full `build.jab` file
+
 ```lisp
 ;;; -*- Mode: Lisp -*-
 
@@ -194,31 +208,22 @@ Install implemented with autotools, include a lot of configuration parameters: f
   (:use :cl :jabs :tools@jabs))
 (in-package :stumpwm-system)
 
-;; This is a hack for debian because it calls cmucl's clx
-;; cmucl-clx. *very* annoying. I don't actually know if debian still
-;; does this.
-#+cmu (progn
-          (ignore-errors (require :cmucl-clx))
-          (ignore-errors (require :clx)))
-
 (defproject :stumpwm
   :name "StumpWM"
   :author "Shawn Betts <sabetts@vcn.bc.ca>"
-  :version "0.9.9"
+  :version "1.0.0"
   :maintainer "David Bjergaard <dbjergaard@gmail.com>"
   ;; :license "GNU General Public License"
-  :description "A tiling, keyboard driven window manager" 
+  :description "A tiling, keyboard driven window manager"
   :serial t
-  ;; jabs extension
+  ;; jabs part
+  :plugins (:quicklisp@repository :make-binary@generic)
   :skeleton :flat
-  :plugins (:quicklisp@repository ;; it's very common plugin, that allows to get dependencies from quicklisp
-            :make-binary@generic ;; we need to make a binaries, while build stumpwm
-            )
-  :make-binary (:name "stumpwm"
-                :toplevel-function "stumpwm:stumpwm"
-                )
-  ;; /jabs extension
-  :depends-on (:cl-ppcre #-cmu :clx #+sbcl :sb-posix)
+  :bout :default
+  :make-binary (:name "stumpwm" :toplevel-function "stumpwm:stumpwm") ;; only if `make-binary@generic` plugin included
+  ;; /jabs part
+  :depends-on (:alexandria
+               :cl-ppcre #-cmu :clx #+sbcl :sb-posix)
   :components ((:file "package")
                (:file "primitives")
                (:file "workarounds")
@@ -239,8 +244,8 @@ Install implemented with autotools, include a lot of configuration parameters: f
                (:file "events")
                (:file "window")
                (:file "floating-group")
-               (:file "tile-group")
                (:file "tile-window")
+               (:file "tile-group")
                (:file "window-placement")
                (:file "message-window")
                (:file "selection")
@@ -248,6 +253,7 @@ Install implemented with autotools, include a lot of configuration parameters: f
                (:file "ioloop")
                (:file "stumpwm")
                (:file "user")
+               (:file "interactive-keymap")
                (:file "iresize")
                (:file "help")
                (:file "fdump")
@@ -260,25 +266,25 @@ Install implemented with autotools, include a lot of configuration parameters: f
                ;; anything changes
                (:file "version")))
 
-;; now, we have ``default'' bout and ``make-binary'' bout from ``make-binary@generic'' plugin (see, :plugins keyword in defproject)
-;; require to implement:
-;; * autoconf-like preprocessor
-;; * documentation generation
-;; * installation
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
 ;; implement ``makeinfo'' presence validation
 (defhit stumpwm-validate-makeinfo-presence () ()
-  (when (not (os-exec "which" '("makeinfo")))
+  (when (not (eq (os-exec "which" '("makeinfo") :output nil) 0))
     (jlog:crit "There is no ``makeinfo'' present in your system. Please, install it firstly")))
 
 ;; implement ``xdpyinfo'' presence validation
 (defhit stumpwm-validate-xdpyinfo-presence () ()
-  (when (not (os-exec "which" '("xdpyinfo")))
+  (when (not (eq (os-exec "which" '("xdpyinfo") :output nil) 0))
     (jlog:err "There is no ``xdpyinfo'' present in your system. Please, install it for xinerama support")))
 
-;; append ``stumpwm-validate-makeinfo-presence'' and ``stumpwm-validate-xdpyinfo-presence'' hits to ``validate'' round
+;; append ``stumpwm-validate-makeinfo-presence''
+;; and ``stumpwm-validate-xdpyinfo-presence''
+;; hits to ``validate'' round
 (append-hit :stumpwm-validate-makeinfo-presence :validate)
 (append-hit :stumpwm-validate-xdpyinfo-presence :validate)
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
 ;; implement target stumpwm.info from Makefile
 (defhit stumpwm-info () ()
@@ -286,83 +292,86 @@ Install implemented with autotools, include a lot of configuration parameters: f
 
 ;; implement stumpwm.texi from Makefile
 (defhit stumpwm-texi () ()
-  (os-exec "sbcl" '("--eval" "\"(progn (load \\\"load-stumpwm.lisp\\\") (load \\\"manual.lisp\\\"))\"" "--eval" "\"(progn (stumpwm::generate-manual) (sb-ext:quit))\"")))
+  (load "manual.lisp")
+  ;; there is no package, named ``stumpwm''
+  ;; at hit defining time. So, we just
+  ;; make function symbol and call it
+  ;; at hit call, but not definition time
+  (funcall                              ; call function symbol
+   (eval `(function ,(tools@jabs:tosymbol :generate-manual :stumpwm))) ; create function symbol
+   )
+  )
 
-;; ;;; implement autotools preprocessor
-;; ;; variables:
-;; ;; @MODULE_DIR@ - "${HOME}/.stumpwm.d/modules, configurable
-;; ;; @STUMPWM_ASDF_DIR@ - pwd
-;; ;; @LISP_PROGRAM@ - /usr/bin/sbcl, configurable
-;; ;; @datarootdir@ - configurable
-;; ;; @prefix@ - /usr/local, configurable
-;; ;; @exec_prefix@ - @prefix@/bin, configurable
-;; ;; @bindir@ - @prefix@/bin, configurable
-;; ;; @infodir@ - @prefix@/bin, configurable
-;; ;; @LISP@ - sbcl
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
-;; (defvar *stumpwm-module-dir* (merge-pathnames
-;;                               (user-homedir-pathname)
-;;                               (make-pathname :directory '(:relative ".stumpwm.d" "modules"))))
-;; (bind-jabs-cli-parameter
-;;  "stumpwm-modules-dir"
-;;  #'(lambda (x)
-;;      (setf *stumpwm-module-dir* (pathname-as-directory (parse-namestring (car x))))))
+(defvar *prefix* (make-pathname :directory '(:absolute "usr" "local")))
+(bind-jabs-cli-parameter
+ "prefix"
+ #'(lambda (x) ;; x is always list of arguments, given to parameter. Ex.: ``-Dparam=arg1,arg2,...''
+     (setf *prefix* (pathname-as-directory (parse-namestring (car x))))))
+;; redefine it immediately
+(process-jabs-cli-parameter "prefix")
 
-;; (defvar *strumpwm-asdf-dir* *jabs-run-directory*)
-;; (defvar *prefix* (make-pathname :directory '(:absolute "usr" "local")))
-;; (bind-jabs-cli-parameter
-;;  "prefix"
-;;  #'(lambda (x)
-;;      (setf *prefix* (pathname-as-directory (parse-namestring (car x))))))
+(defvar *bindir* (merge-pathnames (make-pathname :directory '(:relative "bin")) *prefix*))
+(bind-jabs-cli-parameter
+ "bindir"
+ #'(lambda (x)
+     (setf *bindir* (pathname-as-directory (parse-namestring (car x))))))
 
-;; (defvar *exec-prefix* nil)
-;; (bind-jabs-cli-parameter
-;;  "exec-prefix"
-;;  #'(lambda (x)
-;;      (setf *exec-prefix* (pathname-as-directory (parse-namestring (car x))))))
+(defvar *datarootdir* (merge-pathnames (make-pathname :directory '(:relative "share")) *prefix*))
+(bind-jabs-cli-parameter
+ "datarootdir"
+ #'(lambda (x)
+     (setf *datarootdir* (pathname-as-directory (parse-namestring (car x))))))
 
-;; (defvar *bindir* (merge-pathnames *stumpwm-prefix* (make-pathname :directory '(:relative "bin"))))
-;; (bind-jabs-cli-parameter
-;;  "bindir"
-;;  #'(lambda (x)
-;;      (setf *bindir* (pathname-as-directory (parse-namestring (car x))))))
+(defvar *infodir* (merge-pathnames (make-pathname :directory '(:relative "info")) *datarootdir*))
+(bind-jabs-cli-parameter
+ "infodir"
+ #'(lambda (x)
+     (setf *infodir* (pathname-as-directory (parse-namestring (car x))))))
 
-;; (defvar *infodir* nil)
-;; (bind-jabs-cli-parameter
-;;  "infodir"
-;;  #'(lambda (x)
-;;      (setf *infodir* (pathname-as-directory (parse-namestring (car x))))))
+(defvar *stumpwm-module-dir* (merge-pathnames
+                              (make-pathname :directory '(:relative ".stumpwm.d" "modules"))
+                              (user-homedir-pathname)))
+(bind-jabs-cli-parameter
+ "stumpwm-modules-dir"
+ #'(lambda (x)
+     (setf *stumpwm-module-dir* (pathname-as-directory (parse-namestring (car x))))))
 
-;; (defvar *datarootdir* nil)
-;; (bind-jabs-cli-parameter
-;;  "datarootdir"
-;;  #'(lambda (x)
-;;      (setf *datarootdir* (pathname-as-directory (parse-namestring (car x))))))
+(defvar *strumpwm-asdf-dir* +jabs-run-directory+)
+(defvar *strumpwm-data-dir* (merge-pathnames (make-pathname :directory '(:relative "stumpwm")) *datarootdir*))
 
-;; (process-jabs-cli-parameter "prefix")
-;; (process-jabs-cli-parameter "exec-prefix")
-;; (process-jabs-cli-parameter "bindir")
-;; (process-jabs-cli-parameter "infodir")
-;; (process-jabs-cli-parameter "datarootdir")
-;; (process-jabs-cli-parameter "stumpwm-modules-dir")
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
-;; (defhit stumpwm-preprocessor () ()
-;;   (let ((files (os-find *jabs-run-directory* :type :file :extension "in")))
-;;     (dolist (f files)
-;;       (with-open-file (s (make-pathname :directory (pathname-directory f) :name (pathname-name f))
-;;                          :direction :output
-;;                          :if-exists :supersede
-;;                          :if-does-not-exist :create)
-;;                       (format s
-;;                               (re@jabs::replace-string-all
-;;                                (re@jabs::replace-string-all (os-cat file) "@MODULE_DIR@" *stumpwm-modules-dir*)
-;;                                "@STUMPWM_ASDF_DIR@"
-;;                                *jabs-run-directory*))))))
+(defhit stumpwm-install-binary () ()
+  (if (file-exists-p "stumpwm") ; check, if binary file already exists
+      (progn
+        (os-cp "stumpwm" *bindir* :force t)
+        (os-exec "chmod" (list "+x" (tostr (make-pathname :directory (pathname-directory (pathname-as-directory *bindir*)) :name "stumpwm")))))
+    (jlog:crit "Can not find ``stumpwm'' binary. Please, make binary first"))
+  )
 
-;; ;; implement ``install'' target from Makefile
-;; (defhit stumpwm-install () ()
-  
+(defhit stumpwm-install-info () ()
+  (os-mkdir *infodir*)
+  (os-cp "stumpwm.info" *infodir* :force t)
+  (os-exec "install-info" (list (format nil "--info-dir=~a" *infodir*) (format nil "~a/stumpwm.info" *infodir*))))
 
-;; ;; AC_OUTPUT(make-image.lisp)
-;; ;; AC_OUTPUT(load-stumpwm.lisp)
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+(defround :stumpwm-build-info
+  :stumpwm-texi
+  :stumpwm-info)
+;; add :stumpwm-build-info as part of compile round
+;; append it to end of round
+(append-hit :stumpwm-build-info :compile)
+
+(defround :stumpwm-install
+  :stumpwm-install-binary
+  :stumpwm-install-info)
+
+(defbout :install-stumpwm
+  :validate
+  :initialize
+  :compile
+  :stumpwm-install)
 ```
