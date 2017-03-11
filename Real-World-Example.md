@@ -206,6 +206,7 @@ user@host $ jab # run ``default'' bout to develop, test etc
 user@host $ jab -t @make-binary # run ``make-binary'' bout to make ``stumpwm'' binary
 user@host $ jab -t @install-stumpwm # run ``install-stumpwm'' to install stumpwm to system
 ## options -Dprefix=/prefix, -Dbindir=/bindir etc allowed to configure prefix, bindir etc
+user@host $ jab -t @clean # clean build directory
 ```
 
 # Full `build.jab` file
