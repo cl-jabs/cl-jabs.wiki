@@ -191,6 +191,15 @@ Install implemented with autotools, include a lot of configuration parameters: f
   :stumpwm-install)
 ```
 
+* Finally, implement ``clean'' target
+```lisp
+(defhit stumpwm-clean () ()
+  (os-rm "stumpwm")
+  (os-rm "stumpwm.info")
+  (os-rm "stumpwm.texi"))
+(append-hit :stumpwm-clean :clean)
+```
+
 * Operate, build, install
 ```bash
 user@host $ jab # run ``default'' bout to develop, test etc
@@ -374,4 +383,12 @@ user@host $ jab -t @install-stumpwm # run ``install-stumpwm'' to install stumpwm
   :initialize
   :compile
   :stumpwm-install)
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+(defhit stumpwm-clean () ()
+  (os-rm "stumpwm")
+  (os-rm "stumpwm.info")
+  (os-rm "stumpwm.texi"))
+(append-hit :stumpwm-clean :clean)
 ```
